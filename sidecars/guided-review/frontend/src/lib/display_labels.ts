@@ -13,6 +13,7 @@
 // limitations under the License.
 
 // AGENT_UNIT: Pure helpers that turn bundle identifiers into plain reviewer-facing labels.
+import { locale, ru } from './i18n';
 
 /** "#209" for "209", "#209", or "##209". */
 export function ticketLabel(id: string): string {
@@ -22,7 +23,7 @@ export function ticketLabel(id: string): string {
 /** Virtual group title: the unit name, or "Repository root" for "." or an empty unit. */
 export function unitTitle(unit: string): string {
   const trimmed = unit.trim();
-  return trimmed === '' || trimmed === '.' || trimmed === '(root)' ? 'Repository root' : trimmed;
+  return trimmed === '' || trimmed === '.' || trimmed === '(root)' ? ru('Repository root', 'Корень репозитория') : trimmed;
 }
 
 /** True when a unit pill adds information: not "." and not just a prefix of the file's own path. */
@@ -35,13 +36,17 @@ export function showUnitPill(unit: string | undefined, path: string): boolean {
 /** Last path segment for a filesystem path ("/home/dev/widget" -> "widget"); "." becomes "repo root". */
 export function repoDisplayName(repo: string): string {
   const trimmed = repo.trim().replace(/\/+$/, '');
-  if (trimmed === '.') return 'repo root';
+  if (trimmed === '.') return ru('repo root', 'корень репозитория');
   if (!trimmed.startsWith('/')) return trimmed;
   return trimmed.slice(trimmed.lastIndexOf('/') + 1) || trimmed;
 }
 
 const FINDING_LABELS: Record<string, string> = {
-  CODE_BUG: 'Code issue', WEAK_TESTS: 'Test issue', SPEC: 'Spec gap', PLAN: 'Plan gap', INFRA: 'Build or CI issue',
+  CODE_BUG: ru('Code issue', 'Ошибка кода'),
+  WEAK_TESTS: ru('Test issue', 'Проблема теста'),
+  SPEC: ru('Spec gap', 'Недочёт спецификации'),
+  PLAN: ru('Plan gap', 'Недочёт плана'),
+  INFRA: ru('Build or CI issue', 'Проблема сборки или CI'),
 };
 
 /** Plain label for a raw coordinator finding origin ("CODE_BUG" -> "Code issue"); other titles pass through. */
@@ -64,15 +69,21 @@ const STATUS_WORDS: Record<StatusTone, string> = { pass: 'passed', warn: 'needs 
 
 /** Signal status in plain words ("pass" -> "passed"); unknown statuses pass through. */
 export function statusWord(status: string): string {
+  if (locale() === 'ru') {
+    const tone = statusTone(status);
+    if (tone === 'pass') return 'успешно';
+    if (tone === 'warn') return 'требует внимания';
+    if (tone === 'fail') return 'ошибка';
+  }
   return STATUS_WORDS[statusTone(status)] || status;
 }
 
 /** Gate verdict as a plain badge ("clean" -> "Checks passed"). */
 export function gateLabel(verdict: string): string {
   const tone = statusTone(verdict);
-  if (tone === 'pass') return 'Checks passed';
-  if (tone === 'fail') return 'Checks failed';
-  return tone === 'warn' ? 'Checks need attention' : `Checks: ${verdict}`;
+  if (tone === 'pass') return ru('Checks passed', 'Проверки пройдены');
+  if (tone === 'fail') return ru('Checks failed', 'Проверки не пройдены');
+  return tone === 'warn' ? ru('Checks need attention', 'Проверки требуют внимания') : ru(`Checks: ${verdict}`, `Проверки: ${verdict}`);
 }
 
 /** Focus guide text with plain labels, proper singular/plural forms, and "repo root" instead of ".". */

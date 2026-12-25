@@ -18,6 +18,7 @@ import type { MeResponse, ReviewBundle } from '../contracts/review_bundle';
 import { formatReviewTitle } from '../lib/display_labels';
 import { useNarrowHeaderViewport } from '../lib/display_prefs';
 import { TargetSwitcherForm } from './TargetSwitcherForm';
+import { ru } from '../lib/i18n';
 
 export interface FocusHeaderProps {
   bundle: ReviewBundle | null;
@@ -70,7 +71,7 @@ export function FocusHeader({
   }, []);
 
   const loginHref = buildLoginHref();
-  const displayTitle = formatReviewTitle(bundle?.title || 'Guided PR Review');
+  const displayTitle = formatReviewTitle(bundle?.title || ru('Guided PR Review', 'Пошаговая проверка Pull Request'));
   const showRefPill = Boolean(bundle && !displayTitle.includes(bundle.head_ref));
   const pct = totalFiles > 0 ? Math.round((reviewedCount / totalFiles) * 100) : 0;
   const complete = totalFiles > 0 && reviewedCount >= totalFiles;
@@ -95,7 +96,7 @@ export function FocusHeader({
         </div>
         <div className="focus-header-meta">
           <div className="review-progress" data-testid="review-progress" data-complete={String(complete)}>
-            <span>Reviewed {reviewedCount} / {totalFiles}</span>
+            <span>{ru(`Reviewed ${reviewedCount} / ${totalFiles}`, `Проверено ${reviewedCount} / ${totalFiles}`)}</span>
             <div className="review-progress-track" aria-hidden="true">
               <div className="review-progress-fill" style={{ transform: `scaleX(${pct / 100})` }} />
             </div>
@@ -103,9 +104,9 @@ export function FocusHeader({
           {me?.mode === 'local' ? <span className="mode-badge mode-local">Local Mode</span> : me?.authenticated ? (
             <div className="auth-controls">
               <span className="mode-badge mode-user">@{me.login}</span>
-              <button type="button" className="btn btn-secondary" onClick={onLogout}>Logout</button>
+              <button type="button" className="btn btn-secondary" onClick={onLogout}>{ru('Logout', 'Выйти')}</button>
             </div>
-          ) : <a className="btn btn-primary" href={loginHref}>Sign in with GitHub</a>}
+          ) : <a className="btn btn-primary" href={loginHref}>{ru('Sign in with GitHub', 'Войти через GitHub')}</a>}
         </div>
       </div>
       <div className="focus-header-controls">

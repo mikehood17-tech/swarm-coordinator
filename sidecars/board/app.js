@@ -16,6 +16,75 @@
  * Swarm Coordinator Frontend — DOM control wiring, polling loops, and startup
  */
 
+// Russian runtime localization. Keeps internal DOM IDs, data attributes and API
+// contracts unchanged while translating the visible interface.
+(function installRussianBoardLocalization() {
+  if (!/^ru\b/i.test(navigator.language || '')) return;
+  document.documentElement.lang = 'ru';
+  const strings = {
+    'Pipeline': 'Конвейер',
+    'Scorecard': 'Сводка',
+    'Settings': 'Настройки',
+    'Wave Review': 'Проверка волны',
+    'All': 'Все',
+    'Active': 'Активные',
+    'Waiting': 'Ожидание',
+    'Needs You': 'Требуют вас',
+    'Demo Mode': 'Демо-режим',
+    'Active gates only': 'Только активные этапы',
+    'Cross-Model: ON': 'Межмодельный обзор: ВКЛ',
+    'Cross-Model: OFF': 'Межмодельный обзор: ВЫКЛ',
+    'Drain Ready PRs': 'Обработать готовые PR',
+    'Re-Review Bounced': 'Повторно проверить отклонённые',
+    'Revive / Pulse': 'Возобновить / проверка',
+    'Sync Board': 'Синхронизировать доску',
+    'Refresh': 'Обновить',
+    'Send Directive': 'Отправить указание',
+    'Connecting to swarm state…': 'Подключение к состоянию роя…',
+    'Loading project configuration…': 'Загрузка конфигурации проекта…',
+    'Loading continuous-improvement ledger…': 'Загрузка журнала улучшений…',
+    'Loading wave status…': 'Загрузка состояния волны…',
+    'Retry': 'Повторить',
+    'Close': 'Закрыть',
+    'Save': 'Сохранить',
+    'Cancel': 'Отмена',
+    'Apply': 'Применить',
+    'Reset': 'Сбросить',
+    'Enabled (true)': 'Включено (true)',
+    'Disabled (false)': 'Выключено (false)',
+    'No active swarm for this project': 'Для этого проекта нет активного роя',
+    'Live repository (no active swarm)': 'Активный репозиторий (нет роя)',
+    'Data problem': 'Проблема с данными',
+    'Notice': 'Уведомление',
+  };
+  function translateNode(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const text = node.textContent;
+      if (text && strings[text.trim()] && text.trim() === text) node.textContent = strings[text.trim()];
+    }
+  }
+  function translateTree(root) {
+    if (root.nodeType === Node.TEXT_NODE) return translateNode(root);
+    if (!root.querySelectorAll) return;
+    root.querySelectorAll('*').forEach((el) => {
+      for (const attr of ['placeholder', 'title', 'aria-label', 'data-tip-title']) {
+        const value = el.getAttribute(attr);
+        if (value && strings[value]) el.setAttribute(attr, strings[value]);
+      }
+      Array.from(el.childNodes).forEach((child) => {
+        if (child.nodeType === Node.TEXT_NODE) translateNode(child);
+      });
+    });
+  }
+  translateTree(document);
+  new MutationObserver((records) => {
+    records.forEach((record) => {
+      if (record.type === 'childList') record.addedNodes.forEach(translateTree);
+      else if (record.type === 'characterData') translateNode(record.target);
+    });
+  }).observe(document.documentElement, { subtree: true, childList: true, characterData: true });
+})();
+
 // ---------------------------------------------------------------------------
 // Top Bar & View Switcher Wiring
 // ---------------------------------------------------------------------------

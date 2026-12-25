@@ -14,6 +14,7 @@
 
 // AGENT_UNIT: Header target-switcher form (branch/ref selector in local mode, repo/PR inputs in hosted mode).
 import type { FormEvent } from 'react';
+import { ru } from '../lib/i18n';
 
 export interface TargetSwitcherFormProps {
   provider: 'local' | 'github';
@@ -35,7 +36,7 @@ export function TargetSwitcherForm({
         <>
           {heads.length > 0 ? (
             <label className="field-inline">
-              <span>Branch</span>
+              <span>{ru('Branch', 'Ветка')}</span>
               <select
                 aria-label="Select branch"
                 className="input-compact mono"
@@ -48,7 +49,7 @@ export function TargetSwitcherForm({
             </label>
           ) : null}
           <label className="field-inline">
-            <span>Ref</span>
+            <span>{ru('Ref', 'Ссылка')}</span>
             <input
               aria-label="Branch or ref"
               className="input-compact mono"
@@ -62,7 +63,7 @@ export function TargetSwitcherForm({
       ) : (
         <>
           <label className="field-inline">
-            <span>Repo</span>
+            <span>{ru('Repo', 'Репозиторий')}</span>
             <input
               aria-label="Repository"
               className="input-compact mono"
@@ -73,7 +74,7 @@ export function TargetSwitcherForm({
             />
           </label>
           <label className="field-inline">
-            <span>PR</span>
+            <span>{ru('PR', 'PR')}</span>
             <input
               aria-label="PR number or ref"
               className="input-compact mono"
@@ -85,7 +86,7 @@ export function TargetSwitcherForm({
           </label>
         </>
       )}
-      <button type="submit" className="btn btn-secondary">Load</button>
+      <button type="submit" className="btn btn-secondary">{ru('Load', 'Загрузить')}</button>
     </form>
   );
 }

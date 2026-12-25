@@ -15,6 +15,7 @@
 // AGENT_UNIT: Executive Brief card with plain-English summary and visual 4-bucket LineBreakdown bar.
 import type { LineBreakdown, ReviewBundle } from '../contracts/review_bundle';
 import { effectiveTier } from '../lib/file_grouping';
+import { ru } from '../lib/i18n';
 
 export interface ExecutiveBriefProps {
   bundle: ReviewBundle;
@@ -31,10 +32,10 @@ interface BucketRow {
 
 function computeBuckets(lb: LineBreakdown): BucketRow[] {
   const raw: Array<Omit<BucketRow, 'total' | 'pct'>> = [
-    { key: 'prod', label: 'Prod', added: lb.prod_added, deleted: lb.prod_deleted },
-    { key: 'tests', label: 'Tests', added: lb.test_added, deleted: lb.test_deleted },
-    { key: 'styles', label: 'Styles', added: lb.style_added, deleted: lb.style_deleted },
-    { key: 'other', label: 'Other', added: lb.other_added, deleted: lb.other_deleted },
+    { key: 'prod', label: ru('Prod', 'Код'), added: lb.prod_added, deleted: lb.prod_deleted },
+    { key: 'tests', label: ru('Tests', 'Тесты'), added: lb.test_added, deleted: lb.test_deleted },
+    { key: 'styles', label: ru('Styles', 'Стили'), added: lb.style_added, deleted: lb.style_deleted },
+    { key: 'other', label: ru('Other', 'Прочее'), added: lb.other_added, deleted: lb.other_deleted },
   ];
   const sum = raw.reduce((acc, item) => acc + item.added + item.deleted, 0);
   return raw.map((item) => {

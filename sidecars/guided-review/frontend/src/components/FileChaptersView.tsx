@@ -24,6 +24,7 @@ import { FilteredEmptyState } from './FilteredEmptyState';
 import { RiskTierSection } from './RiskTierSection';
 import { TicketChaptersList } from './TicketChaptersList';
 import { VirtualUnitList } from './VirtualUnitList';
+import { ru } from '../lib/i18n';
 
 export interface FileChaptersViewProps {
   files: FileEntry[];
@@ -49,9 +50,9 @@ export interface FileChaptersViewProps {
 }
 
 const VIEW_MODES: Array<{ key: ViewMode; label: string }> = [
-  { key: 'risk', label: 'By Risk Tier' },
-  { key: 'virtual', label: 'Virtual File' },
-  { key: 'ticket', label: 'By Ticket' },
+  { key: 'risk', label: ru('By Risk Tier', 'По уровню риска') },
+  { key: 'virtual', label: ru('Virtual File', 'Виртуальный файл') },
+  { key: 'ticket', label: ru('By Ticket', 'По задаче') },
 ];
 
 export function FileChaptersView(props: FileChaptersViewProps) {

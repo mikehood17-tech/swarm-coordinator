@@ -14,6 +14,7 @@
 // AGENT_UNIT: Status area under the header: loading, auth prompt, retryable load error, and the hosted landing card.
 import type { LoadStatus } from '../lib/use_review_loader';
 import { ErrorNotice } from './ErrorNotice';
+import { ru } from '../lib/i18n';
 
 export interface ReviewStatusProps {
   status: LoadStatus;
@@ -22,11 +23,11 @@ export interface ReviewStatusProps {
 }
 
 export function ReviewStatus({ status, hasBundle, onRetry }: ReviewStatusProps) {
-  if (status.loading) return <div className="status-banner muted">Loading review…</div>;
+  if (status.loading) return <div className="status-banner muted">{ru('Loading review…', 'Загрузка проверки…')}</div>;
   if (status.authRequired) {
     return (
       <section className="status-banner auth-prompt">
-        <p>Authentication required to review this repository with your own OAuth permissions.</p>
+        <p>{ru('Authentication required to review this repository with your own OAuth permissions.', 'Для проверки этого репозитория требуется авторизация через OAuth.')}</p>
       </section>
     );
   }
@@ -34,12 +35,12 @@ export function ReviewStatus({ status, hasBundle, onRetry }: ReviewStatusProps) 
   if (hasBundle) return null;
   return (
     <section className="status-banner landing-card" data-testid="landing-card" aria-labelledby="landing-title">
-      <h2 id="landing-title" className="section-heading">Open a pull request to review</h2>
+      <h2 id="landing-title" className="section-heading">{ru('Open a pull request to review', 'Откройте Pull Request для проверки')}</h2>
       <p>
         Go to <code className="mono">/review/&lt;owner&gt;/&lt;repo&gt;/pull/&lt;number&gt;</code>, or enter a repository and a PR
         number or ref in the header above.
       </p>
-      <p className="muted">Guided Review opens Must Read files first, then walks you through findings and tests.</p>
+      <p className="muted">{ru('Guided Review opens Must Read files first, then walks you through findings and tests.', 'Пошаговая проверка сначала открывает обязательные файлы, затем проводит вас через замечания и тесты.')}</p>
     </section>
   );
 }

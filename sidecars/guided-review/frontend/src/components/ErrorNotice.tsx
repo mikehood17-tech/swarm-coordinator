@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 // AGENT_UNIT: Shared plain-language error notice (panel-feedback-err) with an optional Retry button.
+import { ru } from '../lib/i18n';
 export interface ErrorNoticeProps {
   message: string;
   onRetry?: () => void;
@@ -25,7 +26,7 @@ export function ErrorNotice({ message, onRetry, retryDisabled = false, className
       <span className="error-notice-text">{message}</span>
       {onRetry ? (
         <button type="button" className="btn btn-secondary error-notice-retry" disabled={retryDisabled} onClick={onRetry}>
-          Retry
+          {ru('Retry', 'Повторить')}
         </button>
       ) : null}
     </div>
