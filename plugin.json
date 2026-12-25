@@ -2,13 +2,13 @@
   "name": "swarm-coordinator",
   "displayName": "Swarm Coordinator",
   "version": "0.6.2",
-  "description": "Run multiple coding agents on one Git repository with separate checkouts, independent reviews, and a live board with a Scorecard.",
+  "description": "Запускайте несколько агентов разработки в одном Git-репозитории с отдельными рабочими копиями, независимыми проверками и интерактивной доской со Сводкой.",
   "category": "Multi-Agent Collaboration",
   "license": "Apache-2.0",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Open Swarm Coordinator to inspect the 6-Gate pipeline and review queue",
-    "Coordinate the next unblocked wave of issues through the 6-Gate pipeline",
-    "Check swarm worker health, quota headroom, and scorecard trends"
+    "Откройте Swarm Coordinator для просмотра конвейера из 6 этапов и очереди проверок",
+    "Координируйте следующую группу доступных задач через конвейер из 6 этапов",
+    "Проверьте состояние рабочих агентов, доступную квоту и показатели сводки"
   ]
 }

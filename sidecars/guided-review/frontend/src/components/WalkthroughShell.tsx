@@ -29,6 +29,7 @@ import { FileTreeSidebar } from './FileTreeSidebar';
 import { ReviewControlsToolbar } from './ReviewControlsToolbar';
 import { ShortcutLegendModal } from './ShortcutLegendModal';
 import { TriagedFindings } from './TriagedFindings';
+import { ru } from '../lib/i18n';
 
 export interface WalkthroughShellProps {
   bundle: ReviewBundle;
@@ -51,9 +52,9 @@ export interface WalkthroughShellProps {
 }
 
 const STEPS = [
-  { key: 'guide', nav: '1 · Focus Guide', title: 'Step 1 · Focus Guide' },
-  { key: 'focus', nav: '2 · Focus Code', title: 'Step 2 · Focus Code & Chapters' },
-  { key: 'findings', nav: '3 · Findings', title: 'Step 3 · Automated Findings' },
+  { key: 'guide', nav: ru('1 · Focus Guide', '1 · План проверки'), title: ru('Step 1 · Focus Guide', 'Шаг 1 · План проверки') },
+  { key: 'focus', nav: ru('2 · Focus Code', '2 · Код'), title: ru('Step 2 · Focus Code & Chapters', 'Шаг 2 · Код и разделы') },
+  { key: 'findings', nav: ru('3 · Findings', '3 · Замечания'), title: ru('Step 3 · Automated Findings', 'Шаг 3 · Автоматические замечания') },
 ] as const;
 const STEP_KEYS = STEPS.map((s) => s.key);
 
